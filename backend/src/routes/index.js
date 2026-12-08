@@ -3,6 +3,9 @@
 const express = require('express');
 
 const healthRoutes = require('./health.routes');
+
+const router = express.Router();
+
 const authRoutes = require('./auth.routes');
 const notesRoutes = require('./notes.routes');
 const tagsRoutes = require('./tags.routes');
