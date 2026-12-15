@@ -49,6 +49,11 @@ const httpLogger = pinoHttp({
     return 'info';
   },
   autoLogging: {
+    ignore: (req) => req.url === '/api/v1/health',
+  },
+});
+
+module.exports = { httpLogger, REQUEST_ID_HEADER, isValidRequestId };
     ignore: (req) => pathOnly(req.url) === '/api/v1/health',
   },
 });
