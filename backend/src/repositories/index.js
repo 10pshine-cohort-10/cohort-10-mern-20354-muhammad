@@ -7,3 +7,16 @@
 const { knex } = require('../config/db');
 
 module.exports = { knex };
+const { knex } = require('../config/db');
+const userRepository = require('./user.repository');
+const refreshTokenRepository = require('./refreshToken.repository');
+const noteRepository = require('./note.repository');
+const tagRepository = require('./tag.repository');
+
+module.exports = {
+  knex,
+  userRepository,
+  refreshTokenRepository,
+  noteRepository,
+  tagRepository,
+};
