@@ -220,6 +220,12 @@ a:hover {
   color: var(--success);
 }
 
+/* Neutral notice: a realtime change that needs the reader's attention
+   without implying success or failure. */
+.banner-info {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-muted);
 .banner-list {
   margin: 8px 0 0;
   padding-left: 18px;
