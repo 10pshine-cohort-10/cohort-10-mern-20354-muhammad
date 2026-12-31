@@ -11,6 +11,17 @@ const { logger } = require('./logger');
 // holding it indefinitely.
 const PING_TIMEOUT_MS = 4000;
 
+// pingDatabase() enforces it with its own Promise.race, independent of the
+// pg-level deadline below.
+const PING_TIMEOUT_MS = 4000;
+
+// pg-level client deadline for every query: a hung query must error out so
+// knex releases its pool connection instead of holding it indefinitely. The
+// suite runs against a remote test database (Supabase pooler), where healthy
+// queries occasionally take several seconds, so this is deliberately larger
+// than the ping window - /health still degrades at 4s via pingDatabase().
+const QUERY_TIMEOUT_MS = 10000;
+
 // Tests run against TEST_DATABASE_URL; every other environment (development,
 // production) uses DATABASE_URL. The test environment requires its own URL and
 // never falls back to DATABASE_URL, so a test run can never touch the
@@ -38,6 +49,7 @@ const knex = knexFactory({
     // longer than these deadlines allow.
     connectionTimeoutMillis: 5000,
     query_timeout: PING_TIMEOUT_MS,
+    query_timeout: QUERY_TIMEOUT_MS,
   },
   pool: { min: 0, max: 10 },
   log: {

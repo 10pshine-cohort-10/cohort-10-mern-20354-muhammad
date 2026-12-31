@@ -13,6 +13,7 @@ services:
       # reachable through other host/network interfaces (e.g. iptables rules
       # or Docker Desktop's VM), so extra host-level firewall controls may
       # still be needed outside of local development.
+      # Local development only: publish on loopback, not for remote access.
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - notes_pgdata:/var/lib/postgresql/data
