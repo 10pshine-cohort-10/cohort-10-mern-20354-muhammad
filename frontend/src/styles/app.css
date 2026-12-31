@@ -432,6 +432,17 @@ select.input {
 .banner-info {
   background: var(--surface);
   border-color: var(--border);
+.banner-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.banner-list li {
+  font-size: 13px;
+}
+
+.auth-switch {
+  margin: 20px 0 0;
   color: var(--text-muted);
 }
 
@@ -500,6 +511,29 @@ select.input {
   gap: var(--space-4);
   flex-wrap: wrap;
   margin-bottom: var(--space-4);
+  margin-bottom: 8px;
+}
+
+.page-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.checkbox-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.checkbox-inline input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
 }
 
 .page-title {
@@ -1240,4 +1274,14 @@ select.input {
 /* The select chevron is a data-URI, so it needs its own dark variant. */
 :root[data-theme='dark'] select.input {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  /* Export/Import/New note share one full-width row instead of stacking. */
+  .page-head-actions {
+    width: 100%;
+  }
+
+  .page-head-actions .btn {
+    flex: 1;
+    width: auto;
+    text-align: center;
+  }
 }
